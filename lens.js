@@ -14,7 +14,7 @@ async function start(){
  scene.environmentIntensity=.68
  const composer=new EffectComposer(renderer)
  composer.addPass(new RenderPass(scene,camera))
- const bloom=new UnrealBloomPass(new T.Vector2(800,630),.54,.33,1.08)
+ const bloom=new UnrealBloomPass(new T.Vector2(800,630),0.38,0.33,0.85)
  // Keep the scene transparent while adding bloom to the premultiplied RGB channels.
  Object.assign(bloom.blendMaterial,{blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor})
  composer.addPass(bloom);composer.addPass(new OutputPass())
@@ -52,11 +52,11 @@ async function start(){
  for(const o of [bolt,slot]){o.position.x=Math.cos(a)*1.8;o.position.y=Math.sin(a)*1.8}
  }
  const led=new T.MeshBasicMaterial(),hot=new T.MeshBasicMaterial()
- ring(1.65,.115,.41,groove);ring(1.65,.082,.478,led);ring(1.65,.044,.529,hot)
+ ring(1.65,.115,.41,groove);ring(1.65,.052,.494,led);ring(1.65,.025,.528,hot)
  ring(1.53,.022,.49,silver);ring(1.46,.06,.44,gun)
  for(let i=0;i<9;i++)ring(1.42-.028*i,.021,.43+.009*i,i%3===0?steel:black)
  barrel(1.22,.1,.47,groove)
- const glass=new T.MeshPhysicalMaterial({color:0xe7f4ff,transmission:.94,ior:1.52,thickness:1.5,clearcoat:1,roughness:.03,envMapIntensity:.65})
+ const glass=new T.MeshPhysicalMaterial({color:0xe7f4ff,transmission:.94,ior:1.52,thickness:1.5,clearcoat:1,roughness:.03,envMapIntensity:.32})
  const profile=[]
  for(let i=0;i<=80;i++){let a=i*Math.PI/160;profile.push(new T.Vector2(1.186*Math.sin(a),.55*Math.cos(a)*(1+.12*Math.sin(a)**2)))}
  const dome=new T.LatheGeometry(profile.reverse(),144)
@@ -80,7 +80,7 @@ async function start(){
  mesh(cone,beam,1.08)
  const glow=new T.ShaderMaterial({transparent:true,premultipliedAlpha:true,blending:T.AdditiveBlending,depthWrite:false,
  uniforms:beam.uniforms,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:'varying vec2 v;uniform float power;uniform vec3 color;void main(){vec2 p=v-.5;float l=length(p);float g=exp(-l*10.)+exp(-abs(p.y)*155.-abs(p.x)*6.)*.4;gl_FragColor=vec4(color*g*power*3.,min(1.,g*power*3.));}'})
+ fragmentShader:'varying vec2 v;uniform float power;uniform vec3 color;void main(){vec2 p=v-.5;float l=length(p);float g=exp(-l*14.)*.22+exp(-abs(p.y)*155.-abs(p.x)*6.)*.18;gl_FragColor=vec4(color*g*power,g*power);}'})
  mesh(new T.PlaneGeometry(3.6,3.6),glow,1.115)
  const dust=new T.BufferGeometry(),pts=[]
  for(let i=0;i<440;i++){
@@ -118,10 +118,10 @@ async function start(){
  function mode(){
  const i=window.mode
  led.color.setRGB(...(i?[1,2.4,4]:[5,.95,.025]))
- hot.color.setRGB(...(i?[4,6,8]:[8,3,.52]))
- beam.uniforms.color.value.set(i?0xc1e1ff:0xff9d36);beam.uniforms.power.value=[.035,.49,1.52][i];beam.uniforms.low.value=+(i===1)
+ hot.color.setRGB(...(i?[4,6,8]:[5,2,.34]))
+ beam.uniforms.color.value.set(i?0xc1e1ff:0xff9d36);beam.uniforms.power.value=[0,.36,.83][i];beam.uniforms.low.value=+(i===1)
  motes.material.color.set(i?0xd4eaff:0xffbe71)
- bloom.strength=[.56,.67,1.02][i];draw()
+ draw()
  }
  resize();mode()
  const canvas=renderer.domElement

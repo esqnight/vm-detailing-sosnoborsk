@@ -25,7 +25,7 @@ const lensArt=`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024
 ${circle(150,'glass')}
 ${repeat(15,i=>'<circle r="'+(130+i*1.35)+'" fill="none" stroke="#92bfff" stroke-opacity="'+(.02+i%4*.045)+'" stroke-width=".55"/>')}
 <ellipse rx="119" ry="88" cy="27" fill="#02040c" opacity=".58"/>
-<ellipse rx="99" ry="67" cy="27" fill="url(#core)" opacity=".34"/>
+<ellipse rx="99" ry="67" cy="27" fill="#060d19" opacity=".52"/>
 <path d="M-145 21 Q-24 0 145 20 Q0 25 -145 21" fill="#90beff" opacity=".48"/>
 <path d="M-144 -27 C-129 -151 27 -197 124 -79 Q-42 -141 -144 -27" fill="url(#coat)" opacity=".88"/>
 <path d="M-125 -40 Q-63 -145 65 -103 Q-49 -120 -125 -40" fill="#e1f4ff" opacity=".72"/>
@@ -37,20 +37,20 @@ ${repeat(15,i=>'<circle r="'+(130+i*1.35)+'" fill="none" stroke="#92bfff" stroke
 <ellipse cx="92" cy="80" rx="24" ry="4" transform="rotate(-33 92 80)" fill="#effaff"/>
 </g></svg>`
 window.lensArt=lensArt
-model.innerHTML=`<svg viewBox="0 0 650 512"><defs>${defs}<filter id="halo" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="11"/></filter></defs>
+model.innerHTML=`<svg viewBox="0 0 650 512"><defs>${defs}<filter id="halo" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter></defs>
 <g transform="translate(259 278) rotate(-17) skewY(4) scale(.83 1)">
 ${repeat(21,i=>'<g transform="translate('+(296-i*10)+' 0)">'+circle(149+i*.55,'alloy')+circle(148+i*.55,'#06080b','cx="-3"')+'</g>')}
 ${repeat(11,i=>'<g transform="translate('+(100-i*9)+' 0)">'+circle(194+i*1.45,'rim')+circle(193+i*1.45,'alloy','cx="-4"')+'</g>')}
 ${circle(210,'rim')}${circle(206,'#080a0f')}${circle(200,'alloy')}
 ${repeat(160,i=>'<path transform="rotate('+2.25*i+')" d="M0 -199v12" stroke="#03060b" stroke-width="4"/>')}
 ${circle(185,'#10131c')}${circle(168,'rim')}${circle(159,'#020305')}
-<g fill="none" stroke="rgb(var(--light))"><circle r="176" stroke-width="25" filter="url(#halo)"/><circle r="176" stroke-width="13"/><circle r="176" stroke="#fff3cd" stroke-width="6"/></g>
+<g fill="none" stroke="rgb(var(--light))"><circle r="176" stroke-width="14" filter="url(#halo)"/><circle r="176" stroke-width="9"/><circle r="176" stroke="#ffe1a3" stroke-width="4"/></g>
 ${circle(142,'alloy')}${circle(132,'#030509')}${lensArt.replace(defs,'').replace('width="1024" height="1024"','width="256" height="256" x="-128" y="-128"')}
 <circle class="hot" r="127" fill="url(#core)" style="mix-blend-mode:screen" opacity="0"/></g></svg>`
 window.mode=0
 toggle('.remote',i=>{
  window.mode=i;$('#home').classList.toggle('cool',i>0)
- $('.hot').setAttribute('opacity',[0,.72,1][i])
+ $('.hot').setAttribute('opacity',[0,.19,.38][i])
  window.dispatchEvent(new Event('modechange'))
 })
 const money=v=>v.toLocaleString('ru-RU')+' ₽'
